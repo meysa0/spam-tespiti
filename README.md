@@ -1,0 +1,58 @@
+# SMS Spam Tespiti
+
+Bir SMS mesajının **spam** (istenmeyen) mi yoksa **ham** (normal) mi olduğunu tahmin eden basit bir makine öğrenmesi projesi.
+
+## Neler yapıyor?
+
+- Mesajları **TF-IDF** ile sayısal özelliklere çevirir (tek kelime + iki kelimelik gruplar)
+- 3 modeli karşılaştırır: **Naive Bayes**, **Lojistik Regresyon**, **Lineer SVM**
+- Spam sınıfı az olduğu için doğruluk yerine **F1 skoru** kullanır (5 katlı çapraz doğrulama)
+- En iyi modeli test verisinde değerlendirir, **karışıklık matrisi** ve **spam'i en çok işaret eden kelimeler** grafiğini kaydeder
+- Yeni mesajlar için tahmin örneği gösterir
+
+## Kurulum
+
+```bash
+pip install -r requirements.txt
+```
+
+## Veri setini indirme
+
+Proje, gerçek **SMS Spam Collection** veri setiyle çalışacak şekilde yazıldı (yaklaşık 5.500 mesaj). Aşağıdakilerden birini indir ve `data/` klasörüne koy:
+
+- **Kaggle:** "SMS Spam Collection Dataset" → `spam.csv`
+- **UCI:** "SMS Spam Collection" → `SMSSpamCollection`
+
+Gerçek veri yoksa program, `data/ornek_mesajlar.tsv` içindeki 40 mesajlık küçük örnekle çalışır. Bu örnek sadece kodu denemek içindir, sonuçları anlamlı değildir.
+
+## Çalıştırma
+
+```bash
+python main.py
+# veya dosyayı kendin belirt:
+python main.py --veri data/spam.csv
+```
+
+Grafikler `sonuclar/` klasörüne kaydedilir.
+
+## Klasör yapısı
+
+```
+spam-tespiti/
+├── main.py
+├── requirements.txt
+├── data/
+│   └── ornek_mesajlar.tsv
+└── sonuclar/
+```
+
+## Geliştirme fikirleri
+
+- Türkçe SMS/e-posta veri setiyle denemek
+- Hiperparametre ayarı (`GridSearchCV`)
+- Basit bir Streamlit arayüzü eklemek
+- Eğitilen modeli `joblib` ile kaydetmek
+
+## Kullanılan araçlar
+
+Python, scikit-learn, pandas, matplotlib
