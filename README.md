@@ -10,6 +10,28 @@ Bir SMS mesajının **spam** (istenmeyen) mi yoksa **ham** (normal) mi olduğunu
 - En iyi modeli test verisinde değerlendirir, **karışıklık matrisi** ve **spam'i en çok işaret eden kelimeler** grafiğini kaydeder
 - Yeni mesajlar için tahmin örneği gösterir
 
+## Sonuçlar
+
+Kaggle'daki **SMS Spam Collection** veri setiyle (5.169 benzersiz mesaj: 4.516 ham, 653 spam) elde edilen sonuçlar:
+
+| Model | Çapraz doğrulama F1 (5 kat) |
+|---|---|
+| Naive Bayes | 0.731 |
+| Lojistik Regresyon | 0.905 |
+| **Lineer SVM** | **0.928** |
+
+En iyi model olan Lineer SVM, ayrılan test verisinde (1.034 mesaj) şu sonuçları verdi:
+
+| Sınıf | Kesinlik | Duyarlılık | F1 |
+|---|---|---|---|
+| ham | 0.98 | 1.00 | 0.99 |
+| spam | 0.97 | 0.89 | 0.92 |
+
+Genel doğruluk %98. Model, spam dediği mesajların %97'sinde haklı; gerçek spam mesajların ise yaklaşık %89'unu yakalıyor.
+
+![Karışıklık matrisi](sonuclar/karisiklik_matrisi.png)
+![Spam kelimeleri](sonuclar/spam_kelimeleri.png)
+
 ## Kurulum
 
 ```bash
