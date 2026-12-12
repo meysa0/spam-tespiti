@@ -4,6 +4,3 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .DS_Store
-# Gerçek veri setini repoya ekleme (örnek dosya hariç)
-data/spam.csv
-data/SMSSpamCollection*
