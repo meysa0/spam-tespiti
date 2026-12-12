@@ -1,5 +1,7 @@
 # SMS Spam Tespiti
 
+**[Canlı demo](https://spam-tespiti-x5akyu5e2gpmzmi2n44c9v.streamlit.app)**: uygulamayı tarayıcıdan dene.
+
 Bir SMS mesajının **spam** (istenmeyen) mi yoksa **ham** (normal) mi olduğunu tahmin eden basit bir makine öğrenmesi projesi.
 
 ## Neler yapıyor?
@@ -38,14 +40,16 @@ Genel doğruluk %98. Model, spam dediği mesajların %97'sinde haklı; gerçek s
 pip install -r requirements.txt
 ```
 
-## Veri setini indirme
+## Veri seti
 
-Proje, gerçek **SMS Spam Collection** veri setiyle çalışacak şekilde yazıldı (yaklaşık 5.500 mesaj). Aşağıdakilerden birini indir ve `data/` klasörüne koy:
+Proje, **SMS Spam Collection** veri setiyle çalışır (UCI Machine Learning Repository, Almeida ve Hidalgo; Kaggle üzerinden alındı). Veri seti `data/spam.csv` olarak repoda hazırdır.
+
+Kendi dosyanı kullanmak istersen `python main.py --veri dosya_yolu` komutunu kullan. Kaynaklar:
 
 - **Kaggle:** "SMS Spam Collection Dataset" → `spam.csv`
 - **UCI:** "SMS Spam Collection" → `SMSSpamCollection`
 
-Gerçek veri yoksa program, `data/ornek_mesajlar.tsv` içindeki 40 mesajlık küçük örnekle çalışır. Bu örnek sadece kodu denemek içindir, sonuçları anlamlı değildir.
+`data/spam.csv` bulunamazsa program, `data/ornek_mesajlar.tsv` içindeki 40 mesajlık küçük örnekle çalışır. Bu örnek sadece kodu denemek içindir, sonuçları anlamlı değildir.
 
 ## Çalıştırma
 
@@ -57,11 +61,22 @@ python main.py --veri data/spam.csv
 
 Grafikler `sonuclar/` klasörüne kaydedilir.
 
+## Web arayüzü (Streamlit)
+
+Modeli tarayıcıdan denemek için:
+
+```bash
+streamlit run app.py
+```
+
+Açılan sayfada bir mesaj yaz ya da örnek butonlarından birini seç. Model mesajın spam olup olmadığını ve güven yüzdesini gösterir. Model her açılışta veriden eğitilir (birkaç saniye sürer).
+
 ## Klasör yapısı
 
 ```
 spam-tespiti/
 ├── main.py
+├── app.py
 ├── requirements.txt
 ├── data/
 │   └── ornek_mesajlar.tsv
@@ -72,7 +87,6 @@ spam-tespiti/
 
 - Türkçe SMS/e-posta veri setiyle denemek
 - Hiperparametre ayarı (`GridSearchCV`)
-- Basit bir Streamlit arayüzü eklemek
 - Eğitilen modeli `joblib` ile kaydetmek
 
 ## Kullanılan araçlar
