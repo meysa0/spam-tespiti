@@ -34,6 +34,20 @@ Genel doğruluk %98. Model, spam dediği mesajların %97'sinde haklı; gerçek s
 ![Karışıklık matrisi](sonuclar/karisiklik_matrisi.png)
 ![Spam kelimeleri](sonuclar/spam_kelimeleri.png)
 
+## Sınırlılıklar ve hata analizi
+
+Test setinde model 131 spam mesajın 116'sını yakaladı, **15'ini kaçırdı**; 903 normal mesajın **4'ünü** yanlışlıkla spam olarak işaretledi.
+
+**Kaçan spam mesajlarda ortak örüntü:** Çoğu, "free", "win", "claim" gibi klasik spam kelimelerini içermiyor. Yetişkin içerikli reklamlar, bilgi yarışması soruları, etkinlik bileti duyuruları ve "cevapsız arama" bildirimleri bu gruptaki tipik örnekler. Birçoğunda uzun bir telefon numarası var, ancak TF-IDF her numarayı ayrı ve nadir bir kelime olarak gördüğü için model "mesajda telefon numarası olması" bilgisini kullanamıyor.
+
+**Yanlış alarmlarda ortak örüntü:** Dördü de kısa, günlük mesajlar ("sms chat with me", "msg me when..."). Çoğu "sms", "msg", "chat", "reply" gibi spamde sık geçen kelimeleri içerdiği için yanlış sınıflandırıldı.
+
+**Diğer sınırlılıklar:**
+
+- Model yalnızca İngilizce mesajlarla eğitildi; Türkçe mesajlarda güvenilir değildir.
+- Veri seti 2011'de yayımlandı. Bugünkü spam mesajlar (sahte kargo bildirimleri, banka dolandırıcılığı bağlantıları) farklı görünebilir.
+- Telefon numarası, bağlantı ya da büyük harf oranı gibi ek özellikler eklemek kaçan spam sayısını azaltabilir.
+
 ## Kurulum
 
 ```bash
